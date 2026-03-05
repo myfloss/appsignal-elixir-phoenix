@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.event_name != 'schedule' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - uses: lintje/action@v0.11
@@ -30,10 +30,10 @@ jobs:
       - name: Set up Erlang and Elixir
         uses: erlef/setup-beam@v1
         with:
-          otp-version: 27.x
-          elixir-version: latest
+          otp-version: "27"
+          elixir-version: "latest"
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Check code formatting
         run: mix format --check-formatted
 
@@ -43,10 +43,10 @@ jobs:
       - name: Set up Erlang and Elixir
         uses: erlef/setup-beam@v1
         with:
-          otp-version: 27.x
-          elixir-version: latest
+          otp-version: "27"
+          elixir-version: "latest"
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Get dependencies
         run: mix deps.get
       - name: Analyze code with Credo
@@ -58,10 +58,10 @@ jobs:
       - name: Set up Erlang and Elixir
         uses: erlef/setup-beam@v1
         with:
-          otp-version: 27.x
-          elixir-version: latest
+          otp-version: "27"
+          elixir-version: "latest"
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Get dependencies
         run: mix deps.get
       - name: Check for compilation errors
@@ -73,16 +73,16 @@ jobs:
       - name: Set up Erlang and Elixir
         uses: erlef/setup-beam@v1
         with:
-          otp-version: 27.x
-          elixir-version: 1.17.x
+          otp-version: "28"
+          elixir-version: "1.19"
       - name: PLT cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         id: plt_cache
         with:
           key: plt
           path: priv/plts
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Get dependencies
         run: mix deps.get
       - name: Compile
@@ -96,39 +96,60 @@ jobs:
       fail-fast: false
       matrix:
         elixir:
-          - 1.17.x
+          - "1.18"
         otp:
-          - 27.x
-          - 26.x
-          - 25.x
+          - "27"
+          - "26"
+          - "25"
         phoenix:
           - "~> 1.6.0"
           - "~> 1.7.0"
           - "~> 1.8.0"
         include:
-          - elixir: main
-            otp: 27.x
+          - elixir: "main"
+            otp: "28"
             phoenix: "~> 1.7.0"
-          - elixir: latest
-            otp: 27.x
+          - elixir: "latest"
+            otp: "28"
             phoenix: "~> 1.7.0"
-          - elixir: 1.16.x
-            otp: 26.x
-            phoenix: "~> 1.7.0"
-          - elixir: 1.15.x
-            otp: 26.x
-            phoenix: "~> 1.7.0"
-          - elixir: 1.14.x
-            otp: 25.x
+          - elixir: "1.19"
+            otp: "28"
             phoenix: "~> 1.6.0"
-          - elixir: 1.13.x
-            otp: 24.x
+          - elixir: "1.19"
+            otp: "28"
+            phoenix: "~> 1.7.0"
+          - elixir: "1.19"
+            otp: "28"
+            phoenix: "~> 1.8.0"
+          - elixir: "1.19"
+            otp: "27"
             phoenix: "~> 1.6.0"
-          - elixir: 1.12.x
-            otp: 24.x
+          - elixir: "1.19"
+            otp: "27"
+            phoenix: "~> 1.7.0"
+          - elixir: "1.19"
+            otp: "27"
+            phoenix: "~> 1.8.0"
+          - elixir: "1.17"
+            otp: "27"
+            phoenix: "~> 1.7.0"
+          - elixir: "1.16"
+            otp: "26"
+            phoenix: "~> 1.7.0"
+          - elixir: "1.15"
+            otp: "26"
+            phoenix: "~> 1.7.0"
+          - elixir: "1.14"
+            otp: "25"
             phoenix: "~> 1.6.0"
-          - elixir: 1.11.x
-            otp: 24.x
+          - elixir: "1.13"
+            otp: "24"
+            phoenix: "~> 1.6.0"
+          - elixir: "1.12"
+            otp: "24"
+            phoenix: "~> 1.6.0"
+          - elixir: "1.11"
+            otp: "24"
             phoenix: "~> 1.6.0"
 
     steps:
@@ -138,7 +159,7 @@ jobs:
           otp-version: ${{matrix.otp}}
           elixir-version: ${{matrix.elixir}}
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Get dependencies
         run: mix deps.get
         env:
